@@ -1,0 +1,32 @@
+{
+  "name": "react-ssr",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "SSR con React 19 sin Next: Vite + Express, streaming y paginación contra una API pública",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node server.js",
+    "build": "npm run build:client && npm run build:server",
+    "build:client": "vite build --outDir dist/client",
+    "build:server": "vite build --ssr src/entry-server.jsx --outDir dist/server",
+    "start": "cross-env NODE_ENV=production node server.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "compression": "1.8.2",
+    "cross-env": "10.1.0",
+    "express": "5.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sirv": "3.0.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.4.0",
+    "supertest": "7.3.2",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}
